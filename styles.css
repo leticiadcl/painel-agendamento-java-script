@@ -1,0 +1,229 @@
+/* -------------------------------------------
+   1. BASE GLOBAL
+------------------------------------------- */
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: "Segoe UI", sans-serif;
+    background: #fdf8f7;
+    color: #3c2a2a;
+    line-height: 1.6;
+}
+
+* {
+    transition: 0.20s ease;
+}
+
+/* -------------------------------------------
+   2. CABEÇALHO (header-clean)
+------------------------------------------- */
+.header-clean {
+    background: #ffffff;
+    border-bottom: 2px solid #f0e2df;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.header-clean-title {
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: #6a1a32;
+    letter-spacing: 0.5px;
+}
+
+.header-clean-icon {
+    font-size: 2rem;
+    color: #8a203f;
+    background: #f8e9e6;
+    padding: 8px 12px;
+    border-radius: 12px;
+    border: 1px solid #e7c1b2;
+}
+
+/* Menu */
+.header-menu .menu-link {
+    text-decoration: none;
+    color: #6a1a32;
+    font-weight: 600;
+    font-size: 1.05rem;
+    padding-bottom: 4px;
+    border-bottom: 2px solid transparent;
+}
+
+.header-menu .menu-link:hover {
+    color: #8a203f;
+    border-bottom: 2px solid #8a203f;
+}
+
+/* -------------------------------------------
+   3. PAINÉIS / CARDS (títulos, fundo)
+------------------------------------------- */
+.panel-card {
+    border: none;
+    border-radius: 16px;
+    background: #ffffff;
+    box-shadow: 0px 8px 22px rgba(0, 0, 0, 0.08);
+    padding: 5px;
+}
+
+.card-body {
+    padding: 25px !important;
+}
+
+.panel-title {
+    font-size: 1.45rem;
+    font-weight: bold;
+    color: #6a1a32;
+    border-left: 5px solid #d4a373;
+    padding-left: 12px;
+    margin-bottom: 20px;
+}
+
+/* -------------------------------------------
+   4. FORMULÁRIOS (inputs, labels, botões)
+------------------------------------------- */
+.form-label {
+    font-weight: 600;
+    color: #6a1a32;
+}
+
+.form-control {
+    border-radius: 10px;
+    border: 1px solid #d8b9a8;
+    padding: 10px 12px;
+    background: #fff;
+}
+
+.form-control:focus {
+    border-color: #b37563;
+    box-shadow: 0 0 0 0.2rem #b3756344;
+    outline: none;
+}
+
+/* Botões */
+.btn {
+    border-radius: 10px;
+    font-weight: 600;
+    padding: 10px 16px;
+    position: relative;
+    z-index: 20;
+}
+
+/* Salvar Cliente */
+.btn-primary {
+    background: #6a1a32;
+    border: none;
+}
+
+.btn-primary:hover {
+    background: #8a203f;
+}
+
+/* Salvar Agendamento */
+.btn-success {
+    background: #b87153;
+    border: none;
+}
+
+.btn-success:hover {
+    background: #a55e44;
+}
+
+/* -------------------------------------------
+   5. SERVIÇOS (botões estilo pílula)
+------------------------------------------- */
+.btn-outline-primary {
+    border-color: #b87153;
+    color: #6a1a32;
+    border-radius: 20px;
+    padding: 8px 18px;
+    font-weight: 600;
+}
+
+.btn-outline-primary:hover,
+.btn-check:checked+.btn-outline-primary {
+    background: #b87153;
+    color: #fff;
+    border-color: #b87153;
+}
+
+/* -------------------------------------------
+   6. LISTAS (clientes / agendamentos)
+------------------------------------------- */
+.list {
+    border-radius: 12px;
+    padding: 15px;
+    min-height: 100px;
+    background: #fff4f0;
+    border: 1px solid #f1d3c4;
+    position: relative;
+    pointer-events: auto;
+}
+
+/* Item da lista */
+.card[data-id] {
+    border: none;
+    border-radius: 10px;
+    background: #ffffff;
+    box-shadow: 0 2px 8px #00000015;
+}
+
+.card[data-id]:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 18px #00000025;
+}
+
+/* Botões dos cards */
+.btn-outline-secondary,
+.btn-outline-danger {
+    border-radius: 8px;
+}
+
+.btn-outline-danger:hover {
+    background: #c53030;
+    color: #fff;
+}
+
+.btn-outline-secondary:hover {
+    background: #6a1a32;
+    color: #fff;
+}
+
+/* -------------------------------------------
+   7. CAMPOS DE BUSCA
+------------------------------------------- */
+#buscarCliente,
+#buscarAgendamento {
+    background: #fdf1ec;
+    border: 1px solid #e1b9aa;
+}
+
+#buscarCliente:focus,
+#buscarAgendamento:focus {
+    background: #fff;
+}
+
+/* -------------------------------------------
+   8. RESPONSIVIDADE
+------------------------------------------- */
+@media (max-width: 768px) {
+
+    .header-clean-title {
+        font-size: 1.4rem;
+    }
+
+    .header-clean-icon {
+        font-size: 1.6rem;
+    }
+
+    .panel-card {
+        padding: 5px 0;
+    }
+
+    .card-body {
+        padding: 18px !important;
+    }
+}

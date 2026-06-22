@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>Painel de Agendamentos - Salão de Beleza</title>
+
+  <!-- BOOTSTRAP -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" />
+
+  <!-- ÍCONE TESOURA -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet" />
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body class="bg-light">
+
+  <!-- CABEÇALHO COM MENU -->
+  <header class="header-clean shadow-sm mb-4">
+    <nav class="navbar navbar-expand-lg navbar-light bg-white">
+      <div class="container">
+        <!-- Logo e título -->
+        <a class="navbar-brand d-flex align-items-center gap-2" href="#">
+          <i class="bi bi-scissors header-clean-icon"></i>
+          <span class="header-clean-title">Painel de Agendamentos - Salão de Beleza</span>
+        </a>
+        <!-- Botão do menu mobile -->
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarMenu"
+          aria-controls="navbarMenu" aria-expanded="false" aria-label="Toggle navigation">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <!-- Itens do menu -->
+        <div class="collapse navbar-collapse" id="navbarMenu">
+          <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+            <li class="nav-item">
+              <a class="nav-link active" href="#">Início</a>
+            </li>
+            <li class="nav-item">
+              <!-- Link para a documentação OpenAPI -->
+              <a class="nav-link" href="/openapi" target="_blank">
+                <i class="bi bi-file-earmark-code"></i> API Docs
+              </a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <!-- CONTEÚDO -->
+  <main class="container py-5">
+    <div class="row g-4">
+
+      <!-- COLUNA ESQUERDA -->
+      <div class="col-md-6">
+
+        <!-- CLIENTES -->
+        <section id="secaoClientes" class="card panel-card mb-4">
+          <div class="card-body">
+            <h2 class="panel-title">Criar Cliente</h2>
+
+            <!-- FORMULÁRIO DE CLIENTES -->
+            <form id="formCliente" class="row g-3 mt-2">
+
+              <!-- NOME -->
+              <div class="col-12">
+                <label class="form-label">Nome</label>
+                <input type="text" id="clienteNome" class="form-control" required />
+              </div>
+
+              <!-- CELULAR -->
+              <div class="col-6">
+                <label class="form-label">Celular</label>
+                <input type="text" id="clienteCelular" class="form-control" maxlength="15" placeholder="(00) 00000-0000"
+                  required />
+              </div>
+
+              <!-- EMAIL -->
+              <div class="col-6">
+                <label class="form-label">E-mail</label>
+                <input type="email" id="clienteEmail" class="form-control" />
+              </div>
+
+              <!-- BOTÃO -->
+              <div class="col-12">
+                <button type="submit" class="btn btn-primary w-100">Salvar Cliente</button>
+              </div>
+            </form>
+          </div>
+        </section>
+
+        <!-- LISTA DE CLIENTES -->
+        <section class="card panel-card mt-4">
+          <div class="card-body">
+            <h2 class="panel-title">Clientes</h2>
+            <div id="listaClientes" class="list"></div>
+          </div>
+        </section>
+
+      </div>
+
+      <!-- COLUNA DIREITA -->
+      <div class="col-md-6">
+
+        <!-- AGENDAMENTOS -->
+        <section id="secaoAgendas" class="card panel-card mb-4">
+          <div class="card-body">
+            <h2 class="panel-title">Criar Agendamento</h2>
+
+            <!-- FORMULÁRIO DE AGENDAMENTOS -->
+            <form id="formAgenda" class="row g-3 mt-2">
+
+              <!-- CLIENTE -->
+              <div class="col-12">
+                <label class="form-label">Cliente</label>
+                <select id="agendaCliente" class="form-select" required></select>
+              </div>
+
+              <!-- SERVIÇOS -->
+              <div class="col-12">
+                <label class="form-label">Serviços</label>
+
+                <div class="d-flex flex-wrap gap-2 mt-2">
+                  <input type="checkbox" class="btn-check" id="srv1" value="Corte">
+                  <label class="btn btn-outline-primary" for="srv1">Corte</label>
+
+                  <input type="checkbox" class="btn-check" id="srv2" value="Barba">
+                  <label class="btn btn-outline-primary" for="srv2">Barba</label>
+
+                  <input type="checkbox" class="btn-check" id="srv3" value="Coloração">
+                  <label class="btn btn-outline-primary" for="srv3">Coloração</label>
+
+                  <input type="checkbox" class="btn-check" id="srv4" value="Hidratação">
+                  <label class="btn btn-outline-primary" for="srv4">Hidratação</label>
+
+                  <input type="checkbox" class="btn-check" id="srv5" value="Escova">
+                  <label class="btn btn-outline-primary" for="srv5">Escova</label>
+
+                  <input type="checkbox" class="btn-check" id="srv6" value="Relaxamento">
+                  <label class="btn btn-outline-primary" for="srv6">Relaxamento</label>
+
+                  <input type="checkbox" class="btn-check" id="srv7" value="Progressiva">
+                  <label class="btn btn-outline-primary" for="srv7">Progressiva</label>
+
+                  <input type="checkbox" class="btn-check" id="srv8" value="Maquiagem">
+                  <label class="btn btn-outline-primary" for="srv8">Maquiagem</label>
+
+                  <input type="checkbox" class="btn-check" id="srv9" value="Penteado">
+                  <label class="btn btn-outline-primary" for="srv9">Penteado</label>
+
+                  <input type="checkbox" class="btn-check" id="srv10" value="Manicure">
+                  <label class="btn btn-outline-primary" for="srv10">Manicure</label>
+
+                  <input type="checkbox" class="btn-check" id="srv11" value="Pedicure">
+                  <label class="btn btn-outline-primary" for="srv11">Pedicure</label>
+
+                  <input type="checkbox" class="btn-check" id="srv12" value="Massagem">
+                  <label class="btn btn-outline-primary" for="srv12">Massagem</label>
+
+                  <input type="checkbox" class="btn-check" id="srv13" value="Depilação">
+                  <label class="btn btn-outline-primary" for="srv13">Depilação</label>
+
+                  <input type="checkbox" class="btn-check" id="srv14" value="Limpeza de Pele">
+                  <label class="btn btn-outline-primary" for="srv14">Limpeza de Pele</label>
+
+                  <input type="checkbox" class="btn-check" id="srv15" value="Sobrancelhas">
+                  <label class="btn btn-outline-primary" for="srv15">Sobrancelhas</label>
+
+                  <input type="checkbox" class="btn-check" id="srv16" value="Alongamento de Cílios">
+                  <label class="btn btn-outline-primary" for="srv16">Alongamento de Cílios</label>
+                </div>
+              </div>
+
+              <!-- DATA -->
+              <div class="col-md-6">
+                <label class="form-label">Data</label>
+                <input type="date" id="agendaData" class="form-control" required />
+              </div>
+
+              <!-- HORA -->
+              <div class="col-md-6">
+                <label class="form-label">Hora</label>
+                <input type="time" id="agendaHora" class="form-control" required />
+              </div>
+
+              <!-- OBSERVAÇÃO -->
+              <div class="col-12">
+                <label class="form-label">Observação</label>
+                <input type="text" id="agendaObservacao" class="form-control" />
+              </div>
+
+              <!-- BOTÃO -->
+              <div class="col-12">
+                <button class="btn btn-success w-100" type="submit">Salvar Agendamento</button>
+              </div>
+            </form>
+          </div>
+        </section>
+
+        <!-- LISTA DE AGENDAMENTOS -->
+        <section class="card panel-card">
+          <div class="card-body">
+            <h2 class="panel-title">Agendamentos</h2>
+            <div id="listaAgendas" class="list"></div>
+          </div>
+        </section>
+
+      </div>
+    </div>
+  </main>
+
+  <!-- JAVASCRIPT -->
+  <script src="scripts.js"></script>
+
+</body>
+
+</html>
